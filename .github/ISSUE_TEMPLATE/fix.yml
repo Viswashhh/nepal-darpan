@@ -1,0 +1,16 @@
+name: Correct a detail · यो मिलेन
+description: Something in a drawing is wrong. Tell us what it should be.
+title: 'Fix: '
+labels: [fix]
+body:
+  - type: input
+    id: place
+    attributes: { label: 'Which place? · कुन ठाउँ?' }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: 'What is wrong, and how is it really? · के मिलेन, साँच्चै कस्तो छ?' }
+    validations: { required: true }
+  - type: textarea
+    id: photo
+    attributes: { label: 'A photo or link, if you have one · फोटो' }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <title>My version of Nepal Darpan</title>
+    <link rel="stylesheet" href="../../shared/show.css" />
+  </head>
+  <body>
+    <canvas id="c"></canvas><canvas id="h"></canvas>
+    <div id="t"><b></b><span></span></div>
+    <!-- Your own version. It borrows the original's engine and places, then my-version.js changes what you like.
+     You can also throw all of this away and build something completely different. -->
+    <script>
+      if (!/[?&](stay|play|still)\b/.test(location.search))
+        history.replaceState(0, '', location.pathname + (location.search ? location.search + '&' : '?') + 'stay');
+    </script>
+    <script src="../../data/places.js"></script>
+    <script src="../../original/src/engine.js"></script>
+    <script src="../../original/src/kit.js"></script>
+    <script src="../../original/src/places1.js"></script>
+    <script src="../../original/src/places2.js"></script>
+    <script src="../../original/src/places3.js"></script>
+    <script src="../../original/src/places4.js"></script>
+    <script src="../../original/src/drone.js"></script>
+    <script src="../../original/src/street.js"></script>
+    <script src="../../original/src/cities.js"></script>
+    <script src="my-version.js"></script>
+    <script src="../../original/src/run.js"></script>
+    <script src="../../shared/show.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "nepal-darpan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The dynamic screensaver: 49 places of Nepal in Nepal time and weather",
+  "homepage": "https://viswashhh.github.io/nepal-darpan/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Viswashhh/nepal-darpan.git"
+  },
+  "bugs": "https://github.com/Viswashhh/nepal-darpan/issues",
+  "license": "MIT",
+  "author": "Bishwas Basnet",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node tools/test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "prettier": "3.10.3"
+  }
+}

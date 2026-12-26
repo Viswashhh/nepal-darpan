@@ -1,0 +1,5 @@
+shared/fonts
+pictures
+package-lock.json
+**/list.js
+*.md

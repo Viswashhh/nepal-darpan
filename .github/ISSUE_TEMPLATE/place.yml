@@ -1,0 +1,43 @@
+name: Describe a place · ठाउँको बारेमा भन्नुहोस्
+description: Tell us about your place, so someone can draw it. No coding. Nepali or English.
+title: 'Place: '
+labels: [place]
+body:
+  - type: input
+    id: district
+    attributes: { label: 'District · जिल्ला' }
+    validations: { required: true }
+  - type: input
+    id: place
+    attributes: { label: 'Which place there? · कुन ठाउँ?', placeholder: 'A bazaar, temple, chowk, lake, village' }
+    validations: { required: true }
+  - type: textarea
+    id: see
+    attributes:
+      label: 'Stand there and look around. What do you see? · त्यहाँ उभिएर के देखिन्छ?'
+      description: Left to right, near and far. Roofs, colours, trees, hills.
+    validations: { required: true }
+  - type: textarea
+    id: people
+    attributes:
+      {
+        label: 'Who is there, what do they wear, what are they doing? · मान्छेहरू के लगाउँछन्, के गर्छन्?',
+        description: 'Morning, afternoon and evening, if you remember.',
+      }
+  - type: textarea
+    id: only
+    attributes: { label: 'What would only a local know? · स्थानीयलाई मात्र थाहा हुने कुरा' }
+  - type: textarea
+    id: photo
+    attributes:
+      {
+        label: 'Photos · फोटो',
+        description: "Drag them in here. Only photos you took, and please none where a stranger's face is the subject.",
+      }
+  - type: dropdown
+    id: draw
+    attributes:
+      {
+        label: 'Would you like to draw it yourself?',
+        options: ['No, please someone draw it', 'Yes, I will try', 'Maybe, with some help'],
+      }

@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Nepal Darpan, the dynamic screensaver</title>
+    <meta
+      name="description"
+      content="49 places of Nepal on your screen, in Nepal time and weather, with drone views of 7 cities."
+    />
+    <meta property="og:title" content="Nepal Darpan: the dynamic screensaver" />
+    <meta
+      property="og:description"
+      content="49 places of Nepal on your screen, in Nepal time and weather, with drone views of 7 cities."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://viswashhh.github.io/nepal-darpan/" />
+    <meta property="og:image" content="https://viswashhh.github.io/nepal-darpan/pictures/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#7c3324" />
+    <link rel="stylesheet" href="shared/fonts/fonts.css" />
+    <style>
+      :root {
+        color-scheme: light;
+        --brick: #8a3a28;
+        --wood: #26140d;
+        --gold: #eeb548;
+        --night: #0d1836;
+        --paper: #fff;
+        --ink: #22140f;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          17px/1.55 Mukta,
+          'Nirmala UI',
+          'Noto Sans Devanagari',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: 'Rozha One', 'Nirmala UI', Georgia, serif;
+        font-weight: 400;
+        line-height: 1.08;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(32px, 4.4vw, 50px);
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .in {
+        max-width: 1240px;
+        margin: auto;
+      }
+      section,
+      footer,
+      header {
+        padding: clamp(44px, 6vw, 88px) max(5vw, 16px);
+      }
+      .btn {
+        display: inline-grid;
+        place-items: center;
+        min-height: 50px;
+        padding: 6px 22px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--gold);
+        color: var(--wood);
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: #ffd27a;
+      }
+      .btn.two {
+        background: rgba(255, 255, 255, 0.13);
+        color: #fff;
+      }
+      .btn.two:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+      header {
+        color: #fff;
+        padding-block: 26px clamp(40px, 5vw, 72px);
+        background-color: var(--brick);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='60'%3E%3Crect width='116' height='60' fill='%2368291b'/%3E%3Cg fill='%238a3a28'%3E%3Crect x='1' y='1' width='56' height='13'/%3E%3Crect x='59' y='31' width='56' height='13'/%3E%3C/g%3E%3Cg fill='%23823524'%3E%3Crect x='59' y='1' width='56' height='13'/%3E%3Crect x='30' y='16' width='56' height='13'/%3E%3Crect x='1' y='31' width='56' height='13'/%3E%3C/g%3E%3Cg fill='%23793020'%3E%3Crect x='-28' y='16' width='56' height='13'/%3E%3Crect x='88' y='16' width='56' height='13'/%3E%3Crect x='30' y='46' width='56' height='13'/%3E%3C/g%3E%3Cg fill='%2390402c'%3E%3Crect x='-28' y='46' width='56' height='13'/%3E%3Crect x='88' y='46' width='56' height='13'/%3E%3C/g%3E%3C/svg%3E");
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: clamp(20px, 3vw, 40px);
+      }
+      nav b {
+        font:
+          700 30px Mukta,
+          'Nirmala UI',
+          sans-serif;
+      }
+      nav div {
+        display: flex;
+        gap: 22px;
+        overflow-x: auto;
+      }
+      nav a {
+        text-decoration: none;
+        font-weight: 600;
+        white-space: nowrap;
+        padding: 8px 0;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+        gap: clamp(24px, 4vw, 60px);
+        align-items: center;
+      }
+      .hero > * {
+        text-shadow: 0 1px 8px rgba(50, 14, 6, 0.55);
+      }
+      h1 {
+        font-size: clamp(40px, 5.2vw, 68px);
+      }
+      .hero p {
+        font-size: clamp(18px, 1.6vw, 21px);
+        margin: 18px 0 26px;
+        max-width: 32em;
+      }
+      .hero .sub {
+        font-size: clamp(22px, 2.2vw, 30px);
+        font-weight: 600;
+        color: #ffd27a;
+        margin: 8px 0 0;
+      }
+      .go {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .go .btn {
+        text-shadow: none;
+      }
+      .go .btn.two {
+        background: rgba(38, 20, 13, 0.72);
+      }
+      .go .btn.two:hover {
+        background: var(--wood);
+      }
+      #say {
+        min-height: 1.55em;
+        margin: 14px 0 0 !important;
+        font-size: 16px !important;
+      }
+      figure {
+        margin: 0;
+        position: relative;
+      }
+      .frame {
+        position: relative;
+        aspect-ratio: 1000/690;
+      }
+      .frame svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        filter: none;
+      }
+      .frame iframe,
+      .frame img {
+        position: absolute;
+        left: 13%;
+        top: 15.6%;
+        width: 74%;
+        height: 60.33%;
+        border: 0;
+        background: #1a2a4a;
+        object-fit: cover;
+      }
+      .frame button {
+        position: absolute;
+        left: 13%;
+        top: 15.6%;
+        width: 74%;
+        height: 60.33%;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        z-index: 2;
+      }
+      figcaption {
+        text-align: center;
+        font-weight: 600;
+        font-size: 18px;
+        margin-top: 6px;
+      }
+      .same {
+        background: var(--night);
+        color: #fff;
+      }
+      .same .in {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(24px, 4vw, 56px);
+      }
+      .same h2 {
+        grid-column: 1/-1;
+        max-width: 17em;
+      }
+      .same h3 {
+        margin: 0 0 4px;
+        font-size: 21px;
+        color: var(--gold);
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0;
+      }
+      .tools input {
+        flex: 1 1 230px;
+        min-height: 48px;
+        padding: 0 16px;
+        border: 2px solid #cbbab2;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 17px;
+      }
+      .tools button {
+        min-height: 48px;
+        padding: 0 17px;
+        border: 0;
+        border-radius: 8px;
+        background: #f2e4dd;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .tools button[aria-pressed='true'] {
+        background: var(--brick);
+        color: #fff;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+        gap: 18px 14px;
+      }
+      .grid button {
+        all: unset;
+        cursor: pointer;
+        display: block;
+      }
+      .grid button:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 4px;
+      }
+      .grid img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        border-radius: 6px;
+        background: #dbe3ee;
+      }
+      .grid button:hover img {
+        filter: brightness(1.1);
+      }
+      .grid b {
+        display: block;
+        margin-top: 7px;
+        line-height: 1.25;
+      }
+      .grid small {
+        font-size: 15px;
+        color: #6d554b;
+      }
+      .miss {
+        background: var(--gold);
+      }
+      .miss .lead {
+        font-size: 20px;
+        max-width: 38em;
+        margin: 14px 0 26px;
+      }
+      .prov {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+        gap: 22px 30px;
+      }
+      .prov h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+      .prov div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .prov a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 3px 11px;
+        border-radius: 6px;
+        background: var(--wood);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .prov a:hover {
+        background: #6d2a1b;
+      }
+      .prov a small {
+        font-weight: 400;
+        font-size: 14px;
+        opacity: 0.8;
+        margin-left: 6px;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        gap: 26px;
+        margin-top: 26px;
+      }
+      .card {
+        display: block;
+        text-decoration: none;
+      }
+      .card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        border-radius: 8px;
+        background: #e9ded8;
+      }
+      .card b {
+        display: block;
+        font-size: 21px;
+        margin-top: 10px;
+        line-height: 1.25;
+      }
+      .card:hover b {
+        text-decoration: underline;
+      }
+      .empty {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 16/9;
+        border: 3px dashed var(--brick);
+        border-radius: 8px;
+        color: var(--brick);
+        font:
+          400 25px 'Rozha One',
+          serif;
+        text-align: center;
+        padding: 16px;
+      }
+      .help {
+        background: var(--brick);
+        color: #fff;
+      }
+      .help ol {
+        list-style: none;
+        margin: 30px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0;
+      }
+      .help li {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto;
+        gap: 10px 30px;
+        align-items: center;
+        padding: 20px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .help li b {
+        font-size: 22px;
+        line-height: 1.25;
+      }
+      footer {
+        background: var(--wood);
+        color: #fff;
+        font-size: 16px;
+      }
+      footer .in {
+        display: grid;
+        gap: 14px;
+        max-width: 1240px;
+      }
+      footer p {
+        max-width: 62em;
+      }
+      #show {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: #050a18;
+      }
+      #show iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+      @media (max-width: 600px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px 10px;
+        }
+        .grid b {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .frame {
+          margin-inline: -3vw;
+        }
+        .same .in {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .help li {
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: start;
+        }
+        nav .far {
+          display: none;
+        }
+      }
+      @media (hover: none) and (pointer: coarse) {
+        #second,
+        #all {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="in">
+        <nav>
+          <b lang="ne">नेपाल दर्पण</b>
+          <div>
+            <a href="#places">Places</a><a href="#missing">Missing</a><a class="far" href="#versions">Versions</a
+            ><a href="#help">Help build it</a><a class="far" data-repo="" href="#">GitHub</a>
+          </div>
+        </nav>
+        <div class="hero">
+          <div>
+            <h1>Nepal Darpan</h1>
+            <p class="sub">The dynamic screensaver</p>
+            <p>
+              49 places of Nepal on your screen, in Nepal time. If it is raining in Dharan, it rains here. When it gets
+              dark there, it gets dark here.
+            </p>
+            <div class="go">
+              <button class="btn" id="here">Start the screensaver</button
+              ><button class="btn two" id="second">On my second screen</button
+              ><button class="btn two" id="all">On all my screens</button>
+            </div>
+            <p id="say" role="status"></p>
+          </div>
+          <figure>
+            <div class="frame">
+              <svg viewBox="0 0 1000 690" aria-hidden="true">
+                <defs>
+                  <linearGradient id="w" x2="0" y2="1">
+                    <stop stop-color="#5a3320" />
+                    <stop offset="1" stop-color="#2f190f" />
+                  </linearGradient>
+                  <pattern id="d" width="20" height="16" patternUnits="userSpaceOnUse">
+                    <path d="M0 0h20v5H0z" fill="#7a4a2d" />
+                    <path d="M3 5h14l-7 10z" fill="#6a3d24" />
+                  </pattern>
+                  <pattern id="lo" width="26" height="26" patternUnits="userSpaceOnUse">
+                    <path d="M13 2q8 6 8 11t-8 11q-8-6-8-11t8-11z" fill="#7d4c2e" />
+                    <circle cx="13" cy="13" r="3" fill="#2f190f" />
+                  </pattern>
+                </defs>
+                <path d="M36 652h928l-14 26H50z" fill="rgba(40,10,4,.45)" />
+                <path
+                  d="M72 92C70 210 34 214 28 300c22-4 26 22 12 34 16 52 10 120 36 212h48V92zM928 92c2 118 38 122 44 208-22-4-26 22-12 34-16 52-10 120-36 212h-48V92z"
+                  fill="url(#w)"
+                />
+                <path
+                  d="M62 300c18 40 8 120 34 200M938 300c-18 40-8 120-34 200"
+                  fill="none"
+                  stroke="#8a5735"
+                  stroke-width="5"
+                />
+                <circle cx="78" cy="262" r="15" fill="none" stroke="#8a5735" stroke-width="5" />
+                <circle cx="922" cy="262" r="15" fill="none" stroke="#8a5735" stroke-width="5" />
+                <path d="M104 72h792v496H104z" fill="#38200f" />
+                <path d="M112 76h18v488h-18zM870 76h18v488h-18z" fill="url(#lo)" />
+                <path d="M4 30h992l-22 34H26z" fill="url(#w)" />
+                <path d="M0 14h1000v18H0z" fill="#6b3f26" />
+                <path d="M26 64h948v16H26z" fill="url(#d)" />
+                <path d="M118 84h764v18H118z" fill="url(#lo)" />
+                <path d="M112 530h776v24H112z" fill="url(#lo)" />
+                <path d="M20 560h960l16 32H4z" fill="url(#w)" />
+                <path d="M0 590h1000v20H0z" fill="#6b3f26" />
+                <path d="M30 610h940v16H30z" fill="url(#d)" />
+                <path d="M60 626h880l-16 26H76z" fill="#2f190f" />
+                <path d="M122 100h756v432H122z" fill="#1b0e07" /></svg
+              ><img id="still" src="pictures/places/bandipur.jpg" alt="Bandipur, drawn" /><button
+                id="peek"
+                aria-label="Start the screensaver"
+              ></button>
+            </div>
+            <figcaption id="cap">Opening…</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <section class="same">
+      <div class="in">
+        <h2>How it works</h2>
+        <div>
+          <h3>Nepal time and weather</h3>
+          <p>
+            Sun, moon, rain and fog are the same as in that place right now. Shops open in the morning and the streets
+            get empty at night.
+          </p>
+        </div>
+        <div>
+          <h3>Drone view of 7 cities</h3>
+          <p>First you fly over the city, then you come down to the street with its people, rickshaws and shops.</p>
+        </div>
+        <div>
+          <h3>Changes every 15 minutes</h3>
+          <p>Everyone sees the same place at the same time. If you see Rara, someone in Sydney is seeing Rara too.</p>
+        </div>
+      </div>
+    </section>
+    <section id="places">
+      <div class="in">
+        <h2>Find your place</h2>
+        <div class="tools">
+          <input
+            id="q"
+            type="search"
+            placeholder="Search a place or district"
+            aria-label="Search a place or district"
+          /><button data-k="" aria-pressed="true">All</button
+          ><button data-k="heritage" aria-pressed="false">Heritage</button
+          ><button data-k="city" aria-pressed="false">Cities</button
+          ><button data-k="nature" aria-pressed="false">Nature</button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p id="none" hidden>Not drawn yet. <a id="noneA" href="#">Ask for it, or draw it</a>.</p>
+      </div>
+    </section>
+    <section class="miss" id="missing">
+      <div class="in">
+        <h2 id="mh"></h2>
+        <p class="lead">
+          Are you from one of these? Click your district and write what it looks like, what people wear, what the bazaar
+          sells. No coding needed.
+        </p>
+        <div class="prov" id="prov"></div>
+      </div>
+    </section>
+    <section id="versions">
+      <div class="in">
+        <h2>Versions</h2>
+        <div class="two-col" id="vers"></div>
+      </div>
+    </section>
+    <section class="help" id="help">
+      <div class="in">
+        <h2>Want to join?</h2>
+        <ol>
+          <li>
+            <b>Describe your place</b
+            ><span>A few sentences and maybe a photo you took. Someone can draw from that. Nepali or English.</span
+            ><a class="btn" data-repo="/issues/new?template=place.yml" href="#">Describe a place</a>
+          </li>
+          <li>
+            <b>Something is wrong</b
+            ><span
+              >AI did most of the drawing, so there will be mistakes. If you know the place, tell me what is off.</span
+            ><a class="btn" data-repo="/issues/new?template=fix.yml" href="#">Correct a detail</a>
+          </li>
+          <li>
+            <b>Draw a place</b
+            ><span>Copy one small file and change it. You can use AI for it. When it is ready, everyone sees it.</span
+            ><a class="btn" data-repo="/blob/main/docs/DRAW_A_PLACE.md" href="#">Read the guide</a>
+          </li>
+          <li>
+            <b>Make your own version</b
+            ><span>Only your village, Tihar every night, whatever you like. It gets listed here with your name.</span
+            ><a class="btn" data-repo="/blob/main/community/README.md" href="#">Start a version</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <footer>
+      <div class="in">
+        <p>
+          These are drawings, so please don't use them as a map. City layouts are simplified and most ordinary houses
+          are made up.
+        </p>
+        <p>
+          A hobby project by Bishwas Basnet, made with Claude (AI). Free to use and change, MIT licence. Weather by
+          <a href="https://open-meteo.com/">Open-Meteo</a>. No ads, no accounts.
+        </p>
+      </div>
+    </footer>
+    <script src="data/places.js"></script>
+    <script src="community/list.js"></script>
+    <script>
+      {
+        const REPO = 'https://github.com/Viswashhh/nepal-darpan',
+          $ = (s) => document.querySelector(s),
+          TO = /^http/.test(location.origin) ? location.origin : '*';
+        for (const a of document.querySelectorAll('[data-repo]')) a.href = REPO + a.dataset.repo;
+        const el = (t, p = {}, ...k) => {
+            const e = Object.assign(document.createElement(t), p);
+            e.append(...k);
+            return e;
+          },
+          say = (t) => ($('#say').textContent = t);
+        /* the live view in the frame */
+        let live = null;
+        const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+        function peek() {
+          if (live || calm) return;
+          live = el('iframe', { src: 'together/?stay&embed', title: 'Live view', tabIndex: -1 });
+          $('.frame').insertBefore(live, $('#peek'));
+        }
+        if (calm) $('#cap').textContent = 'Bandipur';
+        else setTimeout(peek, 300);
+        new IntersectionObserver(
+          (e) => live && live.contentWindow.postMessage({ darpan: 'run', on: e[0].isIntersecting }, TO),
+        ).observe($('.frame'));
+        const pops = [];
+        function close_() {
+          const s = $('#show');
+          if (!s) return;
+          s.remove();
+          if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+          for (const p of pops.splice(0))
+            try {
+              p.close();
+            } catch (e) {}
+          peek();
+        }
+        addEventListener('message', (e) => {
+          if (!e.data || (TO !== '*' && e.origin !== TO)) return;
+          if (e.data.darpan === 'close') close_();
+          if (e.data.darpan === 'now' && live && e.source === live.contentWindow)
+            $('#cap').textContent =
+              'Right now: ' + e.data.en + ', ' + e.data.time + (e.data.temp == null ? '' : ', ' + e.data.temp + '°');
+        });
+        let full = false;
+        document.addEventListener('fullscreenchange', () => {
+          if (document.fullscreenElement) full = true;
+          else if (full) {
+            full = false;
+            close_();
+          }
+        });
+        function show(query = '', screen) {
+          if ($('#show')) return;
+          live && live.remove();
+          live = null;
+          const f = el('iframe', {
+              src: 'together/?stay' + query,
+              title: 'Nepal Darpan',
+              allow: 'fullscreen; screen-wake-lock',
+            }),
+            d = el('div', { id: 'show' }, f);
+          document.body.append(d);
+          f.onload = () => f.focus();
+          const r = d.requestFullscreen;
+          return r ? r.call(d, screen ? { screen } : { navigationUI: 'hide' }).catch(() => {}) : Promise.resolve();
+        }
+        $('#here').onclick = $('#peek').onclick = () => show();
+        /* other screens: Chrome and Edge can place windows there, elsewhere you drag it over */
+        const pop = (q, i, s) =>
+          window.open(
+            'together/?stay&popup' + q,
+            'darpan' + i,
+            s
+              ? `popup,left=${s.availLeft},top=${s.availTop},width=${s.availWidth},height=${s.availHeight}`
+              : 'popup,width=960,height=560',
+          );
+        async function screens() {
+          if (!window.getScreenDetails || !screen.isExtended) return null;
+          say('If your browser asks to manage windows on all your displays, choose Allow.');
+          try {
+            const d = await getScreenDetails();
+            return { here: d.currentScreen, others: d.screens.filter((s) => s !== d.currentScreen) };
+          } catch (e) {
+            return null;
+          }
+        }
+        const ready = () => !navigator.userActivation || navigator.userActivation.isActive;
+        $('#second').onclick = async () => {
+          const s = await screens();
+          if (!ready()) return say('Ready. Press the button once more.');
+          const w = pop('', 1, s && s.others[0]);
+          say(
+            !w
+              ? 'Your browser blocked the new window. Allow pop-ups for this page and try again.'
+              : s && s.others[0]
+                ? 'Open on your second screen. Click it once to fill the screen, then carry on working.'
+                : 'Drag the new window to your other screen, then click it once.',
+          );
+        };
+        $('#all').onclick = async () => {
+          const s = await screens();
+          if (!s || !s.others.length) {
+            const w = pop('&g=n', 1);
+            return say(
+              w
+                ? 'Drag the new window to your other screen and click it. Then press Start the screensaver here.'
+                : 'Your browser blocked the new window. Allow pop-ups for this page and try again.',
+            );
+          }
+          if (!ready()) return say('Screens found. Press the button once more.');
+          await show('&g=h', s.here);
+          let ok = 0;
+          s.others.forEach((o, i) => {
+            const w = pop('&g=' + (i % 2 ? 'h' : 'n'), i + 1, o);
+            if (w) {
+              pops.push(w);
+              ok++;
+            }
+          });
+          say('');
+          if (ok < s.others.length) say('Some windows were blocked. Allow pop-ups for this page and try again.');
+        };
+        /* places */
+        let kind = '';
+        const grid = $('#grid');
+        for (const p of PLACES) {
+          const b = el(
+            'button',
+            { type: 'button' },
+            el('img', { src: `pictures/places/${p.id}.jpg`, alt: '', loading: 'lazy', width: 640, height: 360 }),
+            el('b', {}, p.en),
+            el('small', {}, p.ne),
+          );
+          b.p = p;
+          b.onclick = () => show('&p=' + p.id);
+          grid.append(b);
+        }
+        const neD = {};
+        for (const pr in DISTRICTS) for (const d of DISTRICTS[pr]) neD[d.en] = d.ne;
+        const norm = (s) =>
+          s
+            .toLowerCase()
+            .replace(/durbar|darbar/g, 'darbar')
+            .replace(/sh/g, 's')
+            .replace(/w/g, 'v')
+            .replace(/oo/g, 'u')
+            .replace(/ee/g, 'i')
+            .replace(/aa/g, 'a')
+            .replace(/h/g, '');
+        function sift() {
+          const q = norm($('#q').value.trim());
+          let n = 0;
+          for (const b of grid.children) {
+            const p = b.p,
+              ok =
+                (!kind || p.kind === kind) &&
+                (!q ||
+                  norm([p.en, p.ne, p.id, ...p.districts, ...p.districts.map((d) => neD[d])].join(' ')).includes(q));
+            b.hidden = !ok;
+            n += ok;
+          }
+          $('#none').hidden = n > 0;
+          $('#noneA').href =
+            REPO + '/issues/new?template=place.yml&title=' + encodeURIComponent('Place: ' + $('#q').value.trim());
+        }
+        $('#q').oninput = sift;
+        for (const b of document.querySelectorAll('[data-k]'))
+          b.onclick = () => {
+            kind = b.dataset.k;
+            for (const c of document.querySelectorAll('[data-k]')) c.setAttribute('aria-pressed', c === b);
+            sift();
+          };
+        /* districts with nothing in them */
+        const have = new Set(PLACES.flatMap((p) => p.districts));
+        let miss = 0,
+          total = 0;
+        for (const pr in DISTRICTS) {
+          total += DISTRICTS[pr].length;
+          const l = DISTRICTS[pr].filter((d) => !have.has(d.en));
+          miss += l.length;
+          if (l.length)
+            $('#prov').append(
+              el(
+                'section',
+                { style: 'padding:0' },
+                el('h3', {}, pr),
+                el(
+                  'div',
+                  {},
+                  ...l.map((d) =>
+                    el(
+                      'a',
+                      {
+                        href:
+                          REPO +
+                          '/issues/new?template=place.yml&title=' +
+                          encodeURIComponent('Place: ' + d.en) +
+                          '&district=' +
+                          encodeURIComponent(d.en),
+                      },
+                      d.en,
+                      el('small', { lang: 'ne' }, d.ne),
+                    ),
+                  ),
+                ),
+              ),
+            );
+        }
+        $('#mh').textContent = `${miss} of ${total} districts are still missing`;
+        /* versions */
+        const card = (v) =>
+          el(
+            'a',
+            { className: 'card', href: v.url },
+            v.preview
+              ? el('img', { src: v.preview, alt: '', loading: 'lazy' })
+              : el('div', { className: 'empty' }, v.name),
+            el('b', {}, v.name),
+            el('span', {}, (v.by ? 'By ' + v.by + '. ' : '') + v.about),
+          );
+        $('#vers').append(
+          card({
+            name: 'The original',
+            by: 'Bishwas Basnet',
+            about: 'The first 49 places. This one stays as it is.',
+            url: 'original/',
+            preview: 'pictures/places/pashupati.jpg',
+          }),
+          ...(window.VERSIONS || []).map(card),
+        );
+        if (!(window.VERSIONS || []).length)
+          $('#vers').append(
+            el(
+              'a',
+              { className: 'card', href: REPO + '/blob/main/community/README.md' },
+              el('div', { className: 'empty' }, 'The first spot is free'),
+              el('b', {}, 'Your version'),
+              el('span', {}, 'Change it any way you like and it gets listed here.'),
+            ),
+          );
+      }
+    </script>
+  </body>
+</html>
