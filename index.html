@@ -7,12 +7,15 @@
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Nepal Darpan, the dynamic screensaver</title>
+    <title>Nepali screensaver in real Nepal time | Nepal Darpan (नेपाल दर्पण)</title>
+    <link rel="canonical" href="https://viswashhh.github.io/nepal-darpan/" />
+    <link rel="icon" type="image/png" href="pictures/icon.png" />
+    <link rel="apple-touch-icon" href="pictures/icon.png" />
     <meta
       name="description"
-      content="49 places of Nepal on your screen, in Nepal time and weather, with drone views of 7 cities."
+      content="Free Nepali screensaver that runs in real Nepal time and weather. 49 places like Pashupatinath, Boudha, Rara and Everest, plus drone views of 7 cities. Opens in your browser on a laptop or TV. नेपाली स्क्रिनसेभर।"
     />
-    <meta property="og:title" content="Nepal Darpan: the dynamic screensaver" />
+    <meta property="og:title" content="Nepal Darpan: a Nepali screensaver in real Nepal time" />
     <meta
       property="og:description"
       content="49 places of Nepal on your screen, in Nepal time and weather, with drone views of 7 cities."
@@ -23,6 +26,25 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#7c3324" />
     <link rel="stylesheet" href="shared/fonts/fonts.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Nepal Darpan",
+        "alternateName": ["नेपाल दर्पण", "Nepali screensaver", "नेपाली स्क्रिनसेभर"],
+        "url": "https://viswashhh.github.io/nepal-darpan/",
+        "image": "https://viswashhh.github.io/nepal-darpan/pictures/share.jpg",
+        "description": "A free Nepali screensaver with 49 places of Nepal in real Nepal time and weather.",
+        "applicationCategory": "DesktopEnhancementApplication",
+        "operatingSystem": "Any, runs in a web browser",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en", "ne"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "author": { "@type": "Person", "name": "Bishwas Basnet" },
+        "license": "https://opensource.org/license/mit",
+        "sameAs": "https://github.com/Viswashhh/nepal-darpan"
+      }
+    </script>
     <style>
       :root {
         color-scheme: light;
@@ -418,6 +440,17 @@
         font-size: 22px;
         line-height: 1.25;
       }
+      .qa {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+        gap: 26px 40px;
+        margin-top: 26px;
+      }
+      .qa h3 {
+        margin: 0 0 4px;
+        font-size: 20px;
+        line-height: 1.3;
+      }
       footer {
         background: var(--wood);
         color: #fff;
@@ -498,8 +531,8 @@
             <h1>Nepal Darpan</h1>
             <p class="sub">The dynamic screensaver</p>
             <p>
-              49 places of Nepal on your screen, in Nepal time. If it is raining in Dharan, it rains here. When it gets
-              dark there, it gets dark here.
+              A free Nepali screensaver with 49 places, in real Nepal time. If it is raining in Dharan, it rains here.
+              When it gets dark there, it gets dark here.
             </p>
             <div class="go">
               <button class="btn" id="here">Start the screensaver</button
@@ -640,6 +673,38 @@
             ><a class="btn" data-repo="/blob/main/community/README.md" href="#">Start a version</a>
           </li>
         </ol>
+      </div>
+    </section>
+    <section class="ask">
+      <div class="in">
+        <h2>Questions</h2>
+        <div class="qa">
+          <div>
+            <h3>How do I use it as a screensaver?</h3>
+            <p>
+              Open this page, press Start the screensaver and leave it running. There is nothing to download. It does
+              not switch on by itself when the computer is idle.
+            </p>
+          </div>
+          <div>
+            <h3>Does it work on a TV?</h3>
+            <p>
+              Yes, if the TV has a good web browser, or if you connect a laptop to it. Start it on the laptop and move
+              it to the TV screen.
+            </p>
+          </div>
+          <div>
+            <h3>Is it free?</h3>
+            <p>Yes. No ads, no accounts. The code is open too.</p>
+          </div>
+          <div lang="ne">
+            <h3>नेपाली स्क्रिनसेभर कसरी चलाउने?</h3>
+            <p>
+              यही पेज खोलेर माथिको बटन थिच्नुस् र चल्न दिनुस्। डाउनलोड गर्नु पर्दैन, निःशुल्क छ। नेपालमा जे समय र मौसम छ, स्क्रिनमा पनि
+              त्यही देखिन्छ।
+            </p>
+          </div>
+        </div>
       </div>
     </section>
     <footer>

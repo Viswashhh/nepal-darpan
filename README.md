@@ -1,8 +1,8 @@
-# नेपाल दर्पण · Nepal Darpan
+# Nepal Darpan · नेपाल दर्पण
 
-The dynamic screensaver
+The dynamic screensaver. A free **Nepali screensaver** (नेपाली स्क्रिनसेभर) that runs in real Nepal time and weather.
 
-[![Nepal Darpan](pictures/share.jpg)](https://viswashhh.github.io/nepal-darpan/)
+[![Nepali screensaver showing Pashupatinath in the evening, inside a carved Newar window](pictures/share.jpg)](https://viswashhh.github.io/nepal-darpan/)
 
 **[Open it here](https://viswashhh.github.io/nepal-darpan/)**. It runs in the browser, nothing to install.
 
