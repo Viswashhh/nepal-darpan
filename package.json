@@ -23,7 +23,7 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "playwright": "1.63.0",
+    "playwright": "1.66.1",
     "prettier": "3.10.3"
   }
 }
